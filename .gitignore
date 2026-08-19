@@ -1,0 +1,42 @@
+# .gitignore
+
+# Переменные окружения
+.env
+*.env
+.env.*
+config.py
+secrets.py
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Логи
+*.log
+logs/
+
+# Базы данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Файлы с секретами
+*.key
+*.pem
+*.crt
