@@ -1,5 +1,5 @@
 import csv
-from IndexFIle import build_or_update_index, load_index, search_songs
+from music_index import build_or_update_index, load_index, search_songs
 
 
 # 1. let's load our loved tracks from the file
@@ -12,11 +12,11 @@ with open(r'C:\Users\Alexey\Downloads\loved_tracks.csv', mode='r', encoding='utf
 build_or_update_index("C:/Music/")
 
 # 3. Let's load the index_file
-index = load_index("music_index.pkl")
+index = load_index("data/music_index.pkl")
 
 # 4. Save the results
 result = search_songs(index, loved_tracks)
-with open('found_tracks.csv', 'w', encoding='utf-8-sig', newline='') as output:
+with open('data/found_tracks.csv', 'w', encoding='utf-8-sig', newline='') as output:
     writer = csv.writer(output, delimiter=';')
     writer.writerows(row for row in result.items())
 

@@ -40,3 +40,5 @@ logs/
 *.key
 *.pem
 *.crt
+# Игнорируем всё в data/
+data/*
