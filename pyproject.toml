@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "lastfm-music-getter"
+version = "0.1.0"
+description = "Tool for collecting and matching Last.fm loved tracks with local music files."
+requires-python = ">=3.11"
+
+dependencies = [
+    "requests",
+    "python-dotenv",
+    "mutagen",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pyright",
+    "ruff",
+]
+
+[project.scripts]
+lastfm-music-getter = "lastfm_music_getter.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-p no:terminalprogress"
+
+[tool.pyright]
+include = ["src", "tests"]

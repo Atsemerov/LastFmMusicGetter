@@ -1,17 +1,15 @@
 # .gitignore
 
-# Переменные окружения
+# Environment variables and secrets
+
 .env
 *.env
 .env.*
-config.py
-secrets.py
 
 # Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
+
+**pycache**/
+*.py[cod]
 .Python
 env/
 venv/
@@ -20,25 +18,43 @@ ENV/
 env.bak/
 venv.bak/
 
-# IDE
+# IDE and editor files
+
 .vscode/
 .idea/
 *.swp
 *.swo
-.DS_Store
 
-# Логи
+# Operating system files
+
+.DS_Store
+Thumbs.db
+
+# Logs
+
 *.log
 logs/
 
-# Базы данных
+# Databases
+
 *.db
 *.sqlite
 *.sqlite3
 
-# Файлы с секретами
+# Private keys and certificates
+
 *.key
 *.pem
 *.crt
-# Игнорируем всё в data/
-data/*
+
+# Generated application data
+
+data/*.csv
+data/*.pkl
+output/
+
+# Build and packaging artifacts
+
+*.egg-info/
+build/
+dist/

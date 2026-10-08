@@ -1,0 +1,1 @@
+# src/lastfm_music_getter/__init__.py
