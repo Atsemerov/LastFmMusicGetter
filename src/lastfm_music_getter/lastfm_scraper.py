@@ -1,6 +1,7 @@
 import csv
 import logging
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -251,7 +252,12 @@ def scrape_loved_tracks(
 
 def run_scrape() -> None:
     """Application entry point for Last.fm scraping."""
-    load_dotenv()
+    if getattr(sys, "frozen", False):
+        env_path = Path(sys.executable).resolve().parent / ".env"
+    else:
+        env_path = Path(__file__).resolve().parents[2] / ".env"
+
+    load_dotenv(env_path)
 
     api_key = os.getenv("API_KEY")
     username = os.getenv("LASTFM_USERNAME")

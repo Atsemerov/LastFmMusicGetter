@@ -1,7 +1,13 @@
 import os
+import sys
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
+if getattr(sys, "frozen", False):
+    # Собранное приложение: папка, в которой находится .exe
+    BASE_DIR = Path(sys.executable).resolve().parent
+else:
+    # Запуск из исходников: корень проекта
+    BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 MUSIC_DIR = Path(os.getenv("MUSIC_DIR", "C:/Music"))
 
