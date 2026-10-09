@@ -20,23 +20,85 @@ logger = logging.getLogger(__name__)
 
 
 
-
-def get_loved_tracks(username: str, api_key: str, limit: int = 50, page: int = 1) -> dict:
-    """Fetch one page of loved tracks from Last.fm."""
+def get_loved_tracks(
+    username: str,
+    api_key: str,
+    limit: int = 50,
+    page: int = 1,
+    max_retries: int = 3,
+) -> dict:
+    """Fetch one page of loved tracks with retries for transient errors."""
     params = {
         "method": "user.getLovedTracks",
         "user": username,
         "api_key": api_key,
         "format": "json",
         "limit": limit,
-        "page": page
+        "page": page,
     }
 
     headers = {"User-Agent": "LastFmMusicGetter/0.1"}
 
-    response = requests.get(API_URL, params=params, headers=headers, timeout=10)
-    response.raise_for_status()
-    return response.json()
+    for attempt in range(max_retries + 1):
+        try:
+            response = requests.get(
+                API_URL,
+                params=params,
+                headers=headers,
+                timeout=10,
+            )
+            response.raise_for_status()
+            return response.json()
+
+
+        except requests.HTTPError as error:
+            status = (
+                error.response.status_code
+                if error.response is not None
+                else None
+            )
+
+            if status not in {500, 502, 503, 504}:
+                raise
+
+            if attempt == max_retries:
+                raise
+
+            logger.warning(
+                "Last.fm returned HTTP %s for page %s. "
+                "Retrying (%s/%s)...",
+                status,
+                page,
+                attempt + 1,
+                max_retries,
+            )
+
+        except requests.exceptions.Timeout:
+            if attempt == max_retries:
+                raise
+
+            logger.warning(
+                "Request timed out for page %s. Retrying (%s/%s)...",
+                page,
+                attempt + 1,
+                max_retries,
+            )
+
+        except requests.exceptions.ConnectionError:
+            if attempt == max_retries:
+                raise
+
+            logger.warning(
+                "Connection failed for page %s. Retrying (%s/%s)...",
+                page,
+                attempt + 1,
+                max_retries,
+            )
+
+        time.sleep(2 ** attempt)
+
+    raise RuntimeError("Request retries exhausted")
+
 
 
 def get_tracks_info(dataset: dict) -> list[Track]:

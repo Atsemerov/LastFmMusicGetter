@@ -147,7 +147,13 @@ def parse_args():
         version="lastfm-music-getter 0.1.0",
     )
 
-    return parser.parse_args()
+    args = parser.parse_args()
+
+    if args.command is None:
+        parser.print_help()
+        raise SystemExit(0)
+
+    return args
 
 
 def existing_directory(value: str) -> Path:
