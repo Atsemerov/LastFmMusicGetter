@@ -58,3 +58,9 @@ output/
 *.egg-info/
 build/
 dist/
+
+# PyInstaller
+*.spec
+
+# Local release packages
+release/
